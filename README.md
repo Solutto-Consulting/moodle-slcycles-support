@@ -4,17 +4,16 @@
 
 ## English
 
-A team met every training requirement in June. In December, one person’s earlier completion fell outside the new period. Open **Compare closed periods** to check which requirements, course editions and people were included each time. Use **My requirements** to see a learner’s own dates and results.
+Which course should a learner take when training expires? Open **Renewal desk** to check dates, course editions and missing enrolments by cohort. Learners can open **My renewals** to see their deadlines and available courses.
 
 ### Installation and first checks
 
-- Install the single `local_slcycles` ZIP supplied through Moodle Marketplace. This repository contains the guides and the public support tracker. The installer includes source code, the licence and both language editions of the guide.
-- Version 1.0.0 covers Moodle LMS 4.5 and 5.3. The lab used 4.5.17 and 5.3.2, PHP 8.3.35, Boost, MySQL 8.4.13 and PostgreSQL 17.12. The plugin runs independently of Learning Plans and Time Tracking.
-- Before confirming a roster, check the site time zone, cohort, enrolments and course completion criteria. Verify that cron is running. Give staff the appropriate system capabilities and assign each cohort through **Cohort access**.
-- Close each period manually after its deadline, before retiring the source courses. The plugin preserves the dates available at closure. It cannot recover overwritten records. It does not enrol learners, reset courses, issue certificates or certify regulatory compliance.
-- Check the retention setting. The default is 24 months from the end of each period. The scheduled task permanently removes expired cycles, including unclosed ones. Protect exported CSV files separately.
+- Install the single `local_slcycles` ZIP supplied through Moodle Marketplace. Its source code, licence and both guides are included. Check that Moodle lists version **2.0.0** (build `2026121703`). The same installer covers Moodle LMS 4.5 and 5.3.
+- Start with a cohort and Moodle courses. Check the site time zone, cron, course completion criteria and cohort access. Use a new course ID for each repeat of a completed course so that Moodle can record a new completion date.
+- **Learning Plans is optional.** The 2.0.0 connector supports manager build `2026120900` on Moodle 4.5 and `2026120300` on Moodle 5.3. It is incompatible with Learning Plans 1.3.1. If you rely on the connector, defer that upgrade. If you already use 1.3.1, create a [standalone programme](docs/en.md#standalone-programme) with Moodle cohorts.
+- Review retention and privacy settings before saving a checkpoint. Existing period reports remain separate from renewal records. The plugin does not issue certificates or establish legal compliance.
 
-The [English guide](docs/en.md) covers installation paths, roles, an example with two semesters, privacy requests, updates, backup and recovery.
+The [English guide](docs/en.md) covers installation, roles, renewal rules, notices, reporting, updates, backup and recovery.
 
 ### Help and issue reports
 
@@ -24,17 +23,16 @@ For confidential issues, security concerns, download problems and billing questi
 
 ## Español
 
-En junio todo el equipo cumplió los requisitos. En diciembre una persona tenía una fecha de finalización anterior al segundo semestre. Abre **Comparar períodos cerrados** para ver qué requisitos, ediciones de cursos y participantes se incluyeron en cada cierre. En **Mis requisitos**, cada participante puede consultar sus propias fechas y resultados.
+¿Qué curso debe hacer una persona cuando vence su formación? Abre **Gestión de renovaciones** para comprobar por cohorte las fechas, las ediciones de los cursos y las matrículas pendientes. Cada participante puede consultar sus plazos y cursos disponibles en **Mis renovaciones**.
 
 ### Instalación y primeras comprobaciones
 
-- Instala el único ZIP de `local_slcycles` que se entrega mediante Moodle Marketplace. Este repositorio contiene las guías y el registro público de incidencias. El instalador incluye el código fuente, la licencia y las dos versiones de la guía.
-- La versión 1.0.0 cubre Moodle LMS 4.5 y 5.3. El laboratorio utilizó 4.5.17 y 5.3.2, PHP 8.3.35, Boost, MySQL 8.4.13 y PostgreSQL 17.12. El plugin funciona sin Learning Plans ni Time Tracking.
-- Antes de confirmar la lista, comprueba la zona horaria del sitio, la cohorte, las matrículas y los criterios de finalización de los cursos. Verifica que el cron esté activo. Concede al personal las capacidades de sistema que necesite y asigna sus cohortes en **Acceso por cohorte**.
-- Cierra cada período manualmente cuando termine y antes de retirar los cursos de origen. El complemento conserva las fechas disponibles al cerrar. No recupera datos sustituidos ni acredita el cumplimiento normativo. Tu equipo gestiona por separado las matrículas, la repetición de cursos y los certificados.
-- Revisa la conservación. El valor predeterminado es de 24 meses desde el final de cada período. La tarea programada elimina de forma permanente los ciclos vencidos, incluso los que siguen sin cerrar. Protege por separado los CSV descargados.
+- Instala el único ZIP de `local_slcycles` que se entrega mediante Moodle Marketplace. Incluye el código fuente, la licencia y ambas guías. Comprueba que Moodle muestra la versión **2.0.0** (compilación `2026121703`). El mismo instalador sirve para Moodle LMS 4.5 y 5.3.
+- Empieza con una cohorte y cursos de Moodle. Comprueba la zona horaria del sitio, el cron, los criterios de finalización de los cursos y los permisos por cohorte. Para repetir un curso ya terminado, usa otra edición con un ID distinto para que Moodle pueda registrar la nueva fecha de finalización.
+- **Learning Plans es opcional.** El conector de 2.0.0 admite el gestor `2026120900` en Moodle 4.5 y `2026120300` en Moodle 5.3. Es incompatible con Learning Plans 1.3.1. Si dependes del conector, aplaza esa actualización. Si ya utilizas 1.3.1, crea un [programa autónomo](docs/es.md#programa-autónomo) con cohortes de Moodle.
+- Revisa los ajustes de conservación y privacidad antes de guardar un corte. Los informes por período se conservan separados de las renovaciones. El complemento no emite certificados ni acredita el cumplimiento normativo.
 
-La [guía en español](docs/es.md) explica las rutas de instalación, los roles, un ejemplo de dos semestres, las solicitudes de privacidad, las actualizaciones, las copias de seguridad y la recuperación.
+La [guía en español](docs/es.md) explica la instalación, los roles, las reglas de vigencia, los avisos, los informes, las actualizaciones, las copias de seguridad y la recuperación.
 
 ### Ayuda y comunicación de fallos
 
