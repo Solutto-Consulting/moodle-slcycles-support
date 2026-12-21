@@ -8,9 +8,10 @@ Which course should a learner take when training expires? Open **Renewal desk** 
 
 ### Installation and first checks
 
-- Install the single `local_slcycles` ZIP supplied through Moodle Marketplace. Its source code, licence and both guides are included. Check that Moodle lists version **2.0.0** (build `2026121703`). The same installer covers Moodle LMS 4.5 and 5.3.
+- Select the **Compliance Cycles 2.0.1** ZIP (`local_slcycles`, build `2026122100`). The same installer covers Moodle LMS 4.5 and 5.3 and includes the source code, licence and both guides.
 - Start with a cohort and Moodle courses. Check the site time zone, cron, course completion criteria and cohort access. Use a new course ID for each repeat of a completed course so that Moodle can record a new completion date.
-- **Learning Plans is optional.** The 2.0.0 connector supports manager build `2026120900` on Moodle 4.5 and `2026120300` on Moodle 5.3. It is incompatible with Learning Plans 1.3.1. If you rely on the connector, defer that upgrade. If you already use 1.3.1, create a [standalone programme](docs/en.md#standalone-programme) with Moodle cohorts.
+- **Learning Plans is optional.** Compliance Cycles 2.0.1 supports manager 1.2.3 on Moodle 4.5 and 1.2.2 or 1.3.1 on Moodle 5.3. When moving from Moodle 4.5 to 5.3, use Learning Plans 1.3.1. Update Compliance Cycles first or in the same upgrade.
+- **Already using Learning Plans 1.3.1 with Compliance Cycles 2.0.0?** The 2.0.0 connector cannot read that manager. Update only Compliance Cycles to 2.0.1. If the manager version changed since you last confirmed a programme, [review its requirements and roster](docs/en.md#linked-programme), run the simulation and confirm the revision before restarting cron.
 - Review retention and privacy settings before saving a checkpoint. Existing period reports remain separate from renewal records. The plugin does not issue certificates or establish legal compliance.
 
 The [English guide](docs/en.md) covers installation, roles, renewal rules, notices, reporting, updates, backup and recovery.
@@ -27,9 +28,10 @@ For confidential issues, security concerns, download problems and billing questi
 
 ### Instalación y primeras comprobaciones
 
-- Instala el único ZIP de `local_slcycles` que se entrega mediante Moodle Marketplace. Incluye el código fuente, la licencia y ambas guías. Comprueba que Moodle muestra la versión **2.0.0** (compilación `2026121703`). El mismo instalador sirve para Moodle LMS 4.5 y 5.3.
+- Selecciona el ZIP de **Compliance Cycles 2.0.1** (`local_slcycles`, compilación `2026122100`). El mismo instalador sirve para Moodle LMS 4.5 y 5.3 e incluye el código fuente, la licencia y ambas guías.
 - Empieza con una cohorte y cursos de Moodle. Comprueba la zona horaria del sitio, el cron, los criterios de finalización de los cursos y los permisos por cohorte. Para repetir un curso ya terminado, usa otra edición con un ID distinto para que Moodle pueda registrar la nueva fecha de finalización.
-- **Learning Plans es opcional.** El conector de 2.0.0 admite el gestor `2026120900` en Moodle 4.5 y `2026120300` en Moodle 5.3. Es incompatible con Learning Plans 1.3.1. Si dependes del conector, aplaza esa actualización. Si ya utilizas 1.3.1, crea un [programa autónomo](docs/es.md#programa-autónomo) con cohortes de Moodle.
+- **Learning Plans es opcional.** Compliance Cycles 2.0.1 admite el gestor 1.2.3 en Moodle 4.5 y 1.2.2 o 1.3.1 en Moodle 5.3. Para migrar de Moodle 4.5 a 5.3, usa Learning Plans 1.3.1. Actualiza Compliance Cycles antes o en la misma operación.
+- **¿Ya usas Learning Plans 1.3.1 con Compliance Cycles 2.0.0?** El conector de 2.0.0 no reconoce ese gestor. Actualiza solo Compliance Cycles a 2.0.1. Si cambió la versión del gestor desde que confirmaste un programa, [revisa sus requisitos y participantes](docs/es.md#programa-vinculado), simula los cambios y confirma la revisión antes de reanudar el cron.
 - Revisa los ajustes de conservación y privacidad antes de guardar un corte. Los informes por período se conservan separados de las renovaciones. El complemento no emite certificados ni acredita el cumplimiento normativo.
 
 La [guía en español](docs/es.md) explica la instalación, los roles, las reglas de vigencia, los avisos, los informes, las actualizaciones, las copias de seguridad y la recuperación.

@@ -1,6 +1,6 @@
 # Solutto Compliance Cycles para Moodle™
 
-**Recertificación de formación · Guía de instalación y uso · 2.0.0 · `local_slcycles`** · [English](en.md)
+**Recertificación de formación · Guía de instalación y uso · 2.0.1 · `local_slcycles`** · [English](en.md)
 
 **Idiomas de la interfaz.** Instala el paquete de idioma correspondiente en Moodle y elige inglés, español, francés, portugués de Portugal o portugués de Brasil en tu perfil. Las guías están disponibles en inglés y español.
 
@@ -28,7 +28,7 @@ Necesitas permisos de administración de Moodle y un alojamiento que permita ins
 1. Empieza en un sitio aislado. Revisa **Administración del sitio → Servidor → Entorno** y comprueba que el cron funciona. Haz una [copia completa del sitio](https://docs.moodle.org/503/en/Site_backup) con el código, la configuración, la base de datos y `moodledata` del mismo instante. Verifica que puedes restaurarla.
 2. Coteja el archivo descargado con el manifiesto y la huella SHA-256 de la versión cuando estén disponibles. El instalador contiene `slcycles/version.php`, código fuente, licencia y guías en `slcycles/docs/`. Instala solo ese ZIP. Puedes usarlo sin bloques adicionales, Learning Plans, Time Tracking, claves de activación ni servicios externos.
 3. En **Administración del sitio → Plugins → Instalar plugins**, sube el ZIP y revisa el componente, la versión y el resultado de la validación. Detente si la ruta es incorrecta o falla la validación. Si la instalación web está deshabilitada, pide al responsable del alojamiento que coloque `slcycles` en la ruta de la tabla. Evita anidar dos carpetas `slcycles`.
-4. Completa **Administración del sitio → Notificaciones**. Verifica `local_slcycles`, versión 2.0.0, compilación `2026121703` y estado estable. En Boost abre **Solutto Compliance Cycles → Gestión de renovaciones**. También puedes entrar por `/local/slcycles/renewals.php`, relativo a tu Moodle en ambas series.
+4. Completa **Administración del sitio → Notificaciones**. Verifica `local_slcycles`, versión 2.0.1, compilación `2026122100` y estado estable. En Boost abre **Solutto Compliance Cycles → Gestión de renovaciones**. También puedes entrar por `/local/slcycles/renewals.php`, relativo a tu Moodle en ambas series.
 5. En los ajustes del plugin revisa la [conservación](#operación-privacidad-y-purga), las tareas programadas y la zona del sitio. La matrícula manual desde recertificación viene desactivada. En un ensayo aísla los mensajes salientes y las integraciones externas.
 
 ## Preparar Moodle y delegar accesos
@@ -67,9 +67,16 @@ Si desconoces la próxima edición, puedes dejar la lista de renovación vacía.
 
 ## Programa vinculado
 
-**Solutto Learning Plans** (`local_sc_learningplans`) es un complemento opcional. La integración de esta versión admite las compilaciones `2026120900` en Moodle 4.5 y `2026120300` en Moodle 5.3. Corresponden a Solutto Learning Plans, producto distinto de los planes de competencias del núcleo de Moodle. El responsable y su sustituto necesitan acceso delegado al plan y al programa.
+**Solutto Learning Plans** (`local_sc_learningplans`) es un complemento opcional. La integración de esta versión admite las compilaciones `2026120900` en Moodle 4.5 y `2026120300` o `2026121801` en Moodle 5.3. Corresponden a Solutto Learning Plans, producto distinto de los planes de competencias del núcleo de Moodle. El responsable y su sustituto necesitan acceso delegado al plan y al programa.
 
-**Antes de pasar de Moodle 4.5 a 5.3 con Learning Plans instalado**, detén la actualización si tu gestor o bloque de origen es `2026120900` y los paquetes de destino son `2026120300` para el gestor o `2026112602` para el bloque. Moodle rechaza esas versiones inferiores. Conserva el sitio de origen y espera una pareja de versiones compatible con la migración y el conector. No manipules el registro de versiones ni desinstales el plan para forzar el cambio. Las instalaciones independientes en cada serie se verificaron por separado.
+**Migrar de Moodle 4.5 a 5.3 o actualizar el gestor en 5.3**
+
+1. Ensaya en una copia aislada. Resuelve las solicitudes pendientes y respalda juntos el código, la base de datos y `moodledata`. Activa el mantenimiento y pausa el cron. Si algo falla, restaura los tres elementos de la misma copia.
+2. Instala Compliance Cycles 2.0.1 antes del cambio o en la misma actualización. Para pasar a Moodle 5.3, prepara el gestor de Learning Plans 1.3.1 en `public/local/sc_learningplans` y, si ya usas el bloque, el bloque 1.3.1 en `public/blocks/sc_learningplans`. Ambos llevan la compilación `2026121801`. Sustituye las carpetas anteriores completas sin desinstalar los plugins. Ejecuta la actualización de Moodle. Si ya tienes Learning Plans 1.3.1 y Compliance Cycles 2.0.0, basta con actualizar Compliance Cycles.
+3. Al cambiar la compilación del gestor, abre **Revisar programa de recertificación** en cada programa vinculado. Pulsa **Proponer requisitos obligatorios del plan** y **Simular y revisar cambios**. Comprueba la cohorte, los participantes, los códigos de requisito, las ediciones y los avisos. Si todo coincide, acepta y pulsa **Confirmar y publicar esta revisión**. Actualizar solo el conector conserva el vínculo si el origen sigue igual.
+4. Comprueba que ya no aparezcan diferencias de origen. Revisa un corte anterior, el avance del alumno y los avisos en cola antes de reanudar el cron y abrir el sitio.
+
+**Para crear un programa vinculado**
 
 1. En **Nuevo programa** elige cohorte y plan activo. Pulsa **Proponer requisitos obligatorios del plan**. Si no aparece, revisa la versión instalada, los permisos de informes, la visibilidad del plan y las copias en curso.
 2. Contrasta las listas. Se incluyen únicamente alumnos de ese plan que también pertenecen a la cohorte. Revisa docentes, roles sin resolver, cuentas retiradas y personas presentes en una sola lista. La política de suspensión sigue vigente.
@@ -215,4 +222,4 @@ El plugin guarda ID de usuario, códigos de referencia, acciones del personal, d
 
 Comunica fallos reproducibles a [Solutto Consulting](mailto:info@soluttoconsulting.com). Incluye versiones de Moodle, PHP, base de datos y plugin, el rol, los pasos con datos ficticios y el resultado esperado y observado. Omite contraseñas, datos reales y registros sin depurar.
 
-Moodle™ es una marca de Moodle Pty Ltd. Desarrollo, documentación y revisión de Solutto Consulting LLC y Gilson Rincón <gilson.rincon@soluttoconsulting.com>. [GNU GPL v3 o posterior](https://www.gnu.org/licenses/gpl-3.0.html).
+Moodle™ es una marca de Moodle Pty Ltd. Desarrollo, documentación y revisión de Solutto Consulting LLC y Gilson Rincón <gilson.rincon@soluttoconsulting.com>. [GNU GPL v3 o posterior](../LICENSE).

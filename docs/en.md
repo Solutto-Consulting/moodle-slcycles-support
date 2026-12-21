@@ -1,6 +1,6 @@
 # Solutto Compliance Cycles for Moodle™
 
-**Training recertification · Installation and user guide · 2.0.0 · `local_slcycles`** · [Español](es.md)
+**Training recertification · Installation and user guide · 2.0.1 · `local_slcycles`** · [Español](es.md)
 
 **Interface languages.** Install the corresponding Moodle language pack and choose English, Spanish, French, Portuguese or Brazilian Portuguese in your profile. The guides are available in English and Spanish.
 
@@ -28,7 +28,7 @@ You need a Moodle administrator and a host that allows local plugins. The same Z
 1. Start on an isolated site. Check **Site administration → Server → Environment** and confirm cron is running. Take a [full site backup](https://docs.moodle.org/503/en/Site_backup) of code, configuration, database and `moodledata` from the same point in time. Verify that you can restore it.
 2. Check the download against the release manifest and SHA-256 when provided. The installer contains `slcycles/version.php`, source, licence and guides under `slcycles/docs/`. Install only this ZIP. You do not need a block, Learning Plans, Time Tracking, a remote activation key or an external service.
 3. As administrator, open **Site administration → Plugins → Install plugins**, upload the ZIP and review the component, version and validation result. Stop if the target is wrong or validation fails. If web installation is disabled, have your host deploy the `slcycles` folder to the location above. Avoid nesting it inside another `slcycles` folder.
-4. Complete **Site administration → Notifications**. Verify `local_slcycles`, release 2.0.0, build `2026121703` and stable status. In Boost, open **Solutto Compliance Cycles → Renewal desk**. You can also go directly to `/local/slcycles/renewals.php` relative to your Moodle site on both series.
+4. Complete **Site administration → Notifications**. Verify `local_slcycles`, release 2.0.1, build `2026122100` and stable status. In Boost, open **Solutto Compliance Cycles → Renewal desk**. You can also go directly to `/local/slcycles/renewals.php` relative to your Moodle site on both series.
 5. Check [retention](#operations-privacy-and-retention), scheduled tasks and the site time zone. Manual enrolment from the renewal desk is off by default. Isolate outgoing messages and external integrations when testing.
 
 ## Prepare Moodle and delegate access
@@ -67,9 +67,16 @@ If the next edition is unknown, leave the renewal list empty. Prepare the course
 
 ## Linked programme
 
-**Solutto Learning Plans** (`local_sc_learningplans`) is optional. This integration accepts builds `2026120900` on Moodle 4.5 and `2026120300` on Moodle 5.3. Solutto Learning Plans is a separate product from the competency plans in Moodle core. The manager and backup need delegated access to the plan and the programme.
+**Solutto Learning Plans** (`local_sc_learningplans`) is optional. This integration accepts builds `2026120900` on Moodle 4.5 and `2026120300` or `2026121801` on Moodle 5.3. Solutto Learning Plans is a separate product from the competency plans in Moodle core. The manager and backup need delegated access to the plan and the programme.
 
-**Before moving from Moodle 4.5 to 5.3 with Learning Plans installed**, stop if your current manager or block is `2026120900` and the target packages are manager `2026120300` or block `2026112602`. Moodle rejects these lower versions. Keep the original site and wait for builds that support both the upgrade and the connector. Do not change version records or uninstall the plan to force the upgrade. The two series were tested on separate installations.
+**Moving from Moodle 4.5 to 5.3 or upgrading the manager on 5.3**
+
+1. Rehearse on an isolated copy. Resolve pending requests and back up the code, database and `moodledata` together. Enable maintenance mode and pause cron. To roll back, restore all three from the same backup.
+2. Install Compliance Cycles 2.0.1 first or in the same upgrade. For Moodle 5.3, place Learning Plans manager 1.3.1 in `public/local/sc_learningplans` and, if installed, block 1.3.1 in `public/blocks/sc_learningplans`. Both use build `2026121801`. Replace the entire plugin directories without uninstalling the plugins. Run the Moodle upgrade. If you already have Learning Plans 1.3.1 with Compliance Cycles 2.0.0, upgrade Compliance Cycles alone.
+3. When the manager build changes, open **Review programme** for each linked programme. Select **Suggest mandatory plan requirements**, then **Simulate and review changes**. Check the cohort, learners, requirement codes, editions and notices. If correct, acknowledge the selection and choose **Confirm and publish this revision**. Updating the connector alone preserves the link when the source is unchanged.
+4. Check that the source differences have cleared. Verify an earlier checkpoint, learner progress and queued notices before restarting cron and reopening the site.
+
+**Creating a linked programme**
 
 1. Under **New programme** choose a cohort and an active plan. Select **Suggest mandatory plan requirements**. If the plan is unavailable, check the installed build, reporting permissions, plan visibility and copy operations still in progress.
 2. Compare the rosters. Only students on the plan who also belong to the cohort are included. Review teachers, unresolved roles, removed accounts and people appearing on just one list. The suspension policy still applies.
@@ -215,4 +222,4 @@ The plugin stores user IDs, reference codes, staff actions, cohort and course de
 
 Report reproducible issues to [Solutto Consulting](mailto:info@soluttoconsulting.com). Include Moodle, PHP, database and plugin versions, the role, steps with fictional data, and the expected and observed results. Omit credentials, real participant records and unredacted logs.
 
-Moodle™ is a trademark of Moodle Pty Ltd. Development, documentation and review by Solutto Consulting LLC and Gilson Rincón <gilson.rincon@soluttoconsulting.com>. [GNU GPL v3 or later](https://www.gnu.org/licenses/gpl-3.0.en.html).
+Moodle™ is a trademark of Moodle Pty Ltd. Development, documentation and review by Solutto Consulting LLC and Gilson Rincón <gilson.rincon@soluttoconsulting.com>. [GNU GPL v3 or later](../LICENSE).
